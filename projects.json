@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ERP Management System",
+    "repo": "Ranjith2567/WebNexa-ERP-Management-",
+    "logo": "erp.png",
+    "description": "Enterprise management system for inventory, sales, finance and business operations.",
+    "tags": ["React", "Node.js", "MongoDB"]
+  },
+  {
+    "name": "Smart Campus Manager",
+    "repo": "Ranjith2567/Smart-Campus-Frontend",
+    "logo": "smart-campus.png",
+    "description": "Campus management system with role-based access for administrators, staff and students.",
+    "tags": ["React", "Node.js", "MongoDB"]
+  },
+  {
+    "name": "HealthEdge AI",
+    "repo": "Ranjith2567/HealthEdge-AI",
+    "logo": "diabetes.png",
+    "description": "AI-powered diabetes prediction and patient prioritization system.",
+    "tags": ["Python", "Flask", "ML"]
+  },
+  {
+    "name": "Festival Strach",
+    "repo": "Ranjith2567/Festival-Strach",
+    "logo": "festival-strach.png",
+    "description": "Responsive festive website showcasing crackers and seasonal products.",
+    "tags": ["Frontend", "JavaScript", "CSS"]
+  },
+  {
+    "name": "Grocify",
+    "repo": "Ranjith2567/grocify-website",
+    "logo": "grocify.png",
+    "description": "Modern grocery shopping website with a responsive user interface.",
+    "tags": ["React", "Tailwind", "Vite"]
+  },
+  {
+    "name": "Expense Tracker",
+    "repo": "Ranjith2567/expense-tracker",
+    "logo": "expense-tracker.png",
+    "description": "Personal expense management with spending analytics and financial reports.",
+    "tags": ["JavaScript", "CSS", "HTML"]
+  }
+]

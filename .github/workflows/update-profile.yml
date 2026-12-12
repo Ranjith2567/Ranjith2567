@@ -1,0 +1,64 @@
+name: Generate Projects Panel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'projects.json'
+      - 'logos/**'
+      - '.github/scripts/fetch_data.py'
+      - '.github/scripts/generate_projects.py'
+      - '.github/workflows/generate-projects.yml'
+
+  schedule:
+    - cron: '0 */6 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-projects
+  cancel-in-progress: false
+
+jobs:
+  generate-projects:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch Live GitHub Data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python .github/scripts/fetch_data.py projects.json merged.json
+
+      - name: Generate Project SVG Panels
+        run: |
+          mkdir -p out
+          python .github/scripts/generate_projects.py merged.json out
+
+      - name: Validate Generated Files
+        run: |
+          test -s out/projects.svg
+          test -s out/projects-light.svg
+          python -c "import xml.etree.ElementTree as ET; ET.parse('out/projects.svg'); ET.parse('out/projects-light.svg')"
+
+      - name: Publish Projects Panel
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: projects
+          publish_dir: ./out
+          force_orphan: true
+          enable_jekyll: true
+          commit_message: "Update animated projects panel"
